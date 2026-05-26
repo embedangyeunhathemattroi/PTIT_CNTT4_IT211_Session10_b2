@@ -1,16 +1,18 @@
 package com.example.javawebservice_ss10_b2.model.dto.request;
 
-import lombok.AllArgsConstructor;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 @Data
-@AllArgsConstructor
-@NoArgsConstructor
 public class PaymentRequest {
+    @NotNull(message = "orderId không được null")
     private Long orderId;
 
+    @NotNull(message = "userId không được null")
     private Long userId;
 
+    @NotNull(message = "amount không được null")
+    @Min(value = 1, message = "Số tiền thanh toán phải > 0")
     private Double amount;
 }
